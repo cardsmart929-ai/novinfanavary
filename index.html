@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوین فناوری | تجهیزات شبکه و نظارت تصویری</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="IMG_20260628_223309_932.jpg">
+    <link rel="apple-touch-icon" href="IMG_20260628_223309_932.jpg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vazirmantn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7; /* Tailwind sky-600 */
+            border-radius: 6px;
+        }
+        
+        /* Product Card Image Hover Effect */
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body.print-invoice #print-invoice-page {
+                display: block !important;
+            }
+            body.print-invoice #print-catalog-page {
+                display: none !important;
+            }
+            body.print-catalog #print-catalog-page {
+                display: block !important;
+            }
+            body.print-catalog #print-invoice-page {
+                display: none !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            .page-break-avoid {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nf: { // Novin Fanavari Brand Colors
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Light Blue / Cyan
+                            600: '#0284c7', // Primary Blue
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e', // Dark Navy Blue
+                            dark: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- MAIN APP WORKSPACE -->
+    <div class="min-h-screen flex flex-col justify-between no-print">
+        
+        <!-- Header & Hero -->
+        <header class="bg-nf-600 text-white shadow-md relative z-10">
+            <div class="container mx-auto px-6 py-4 flex flex-wrap justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-white rounded-xl p-1 flex items-center justify-center shadow-sm overflow-hidden">
+                        <img src="IMG_20260628_223309_932.jpg" alt="لوگو نوین فناوری" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl font-black tracking-wider text-white">نوین فناوری</span>
+                        </div>
+                        <span class="text-xs text-sky-200 tracking-widest font-bold block mt-1">تجهیزات شبکه و نظارت تصویری</span>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-3 mt-4 sm:mt-0">
+                    <button onclick="triggerPrintAll()" class="bg-nf-700 hover:bg-nf-800 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm flex items-center gap-2 border border-white/10">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.75 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.75 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        خروجی PDF کاتالوگ
+                    </button>
+                    <button onclick="triggerPrintInvoice()" class="bg-white text-nf-900 hover:bg-nf-50 px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.897L21 8.54m-14.28 5.357L3 16.25m3.72-2.353L18 21.03M3 16.25l7.5-3 7.5 3m-15 0v-5.25L12 3m0 0l7.5 8m-7.5-8v18" />
+                        </svg>
+                        چاپ پیش‌فاکتور
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="container mx-auto max-w-[1600px] px-6 py-8 flex-grow">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Filters & Products Grid (8 Columns) -->
+                <div class="lg:col-span-8 space-y-6">
+                    
+                    <!-- Search & Filters -->
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/80 space-y-5 sticky top-4 z-20">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="relative flex-grow">
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+                                    </svg>
+                                </span>
+                                <input type="text" id="search-input" oninput="filterProducts()" placeholder="جستجو در نام محصول، برند، مشخصات..." class="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-nf-500 text-sm font-semibold transition-shadow">
+                            </div>
+                        </div>
+
+                        <!-- Category Tabs -->
+                        <div class="flex gap-2 border-t border-slate-100 pt-4 overflow-x-auto pb-1 scrollbar-none">
+                            <button onclick="setCategory('all')" id="tab-all" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-nf-600 text-white shadow-md">همه محصولات</button>
+                            <button onclick="setCategory('racks')" id="tab-racks" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">انواع رک شبکه</button>
+                            <button onclick="setCategory('brackets')" id="tab-brackets" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">پایه دوربین مداربسته</button>
+                            <button onclick="setCategory('cctv')" id="tab-cctv" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">دوربین‌های مداربسته</button>
+                            <button onclick="setCategory('network')" id="tab-network" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">تجهیزات پسیو شبکه</button>
+                            <button onclick="setCategory('accessories')" id="tab-accessories" class="cat-tab shrink-0 px-5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">متعلقات و اتصالات</button>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid (Cards Layout) -->
+                    <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Products will be generated here by JS -->
+                    </div>
+                </div>
+
+                <!-- Shopping Cart Sidebar (4 Columns) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-200/80 sticky top-4 space-y-5 flex flex-col max-h-[calc(100vh-2rem)]">
+                        
+                        <div class="border-b border-slate-100 pb-3 flex justify-between items-center shrink-0">
+                            <h3 class="text-lg font-extrabold text-nf-900 flex items-center gap-2">پیش‌فاکتور تجهیزات</h3>
+                            <span id="cart-count" class="bg-nf-100 text-nf-800 text-xs font-bold px-3 py-1 rounded-full">۰ قلم</span>
+                        </div>
+
+                        <div class="space-y-2 shrink-0">
+                            <label class="block text-xs font-bold text-slate-500">نام مشتری / نام پروژه:</label>
+                            <input type="text" id="buyer-name-input" oninput="updateBuyerName()" placeholder="مثال: شرکت ارتباطات پویا..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nf-500 font-semibold transition-shadow">
+                        </div>
+
+                        <!-- Selected Items List -->
+                        <div id="cart-items" class="space-y-3 overflow-y-auto pr-2 flex-grow min-h-[200px] scrollbar-thin scrollbar-thumb-nf-200 scrollbar-track-transparent">
+                            <!-- Items go here -->
+                        </div>
+
+                        <!-- Invoice Totals -->
+                        <div class="space-y-4 pt-4 border-t border-slate-100 shrink-0">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-2">
+                                    <span class="text-slate-500">تخفیف ویژه همکاری:</span>
+                                    <span id="discount-display" class="text-nf-600 font-extrabold text-sm">۰٪</span>
+                                </div>
+                                <input type="range" id="discount-input" min="0" max="4" value="0" step="1" oninput="updatePricing()" class="w-full accent-nf-600 h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 space-y-3 text-xs font-semibold border border-slate-100">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>مجموع ارزش کالاها:</span>
+                                    <span id="raw-total">۰ تومان</span>
+                                </div>
+                                <div class="flex justify-between text-rose-500">
+                                    <span>مبلغ تخفیف:</span>
+                                    <span id="discount-amount">۰ تومان</span>
+                                </div>
+                                <div class="flex justify-between text-slate-900 border-t border-slate-200 pt-3 font-bold text-base">
+                                    <span class="text-nf-800">مبلغ نهایی قابل پرداخت:</span>
+                                    <span id="net-total" class="text-nf-800 font-black">۰ تومان</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 shrink-0">
+                            <button onclick="triggerPrintInvoice()" class="w-full bg-nf-600 hover:bg-nf-700 text-white font-extrabold py-3.5 rounded-xl text-sm transition-all shadow-lg shadow-nf-600/30 flex items-center justify-center gap-2">
+                                صدور و پرینت فاکتور
+                            </button>
+                            <button onclick="clearCart()" class="w-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 font-bold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center">
+                                حذف همه اقلام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-nf-dark text-slate-300 py-10 mt-12 border-t border-nf-900">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-xl p-1 overflow-hidden">
+                            <img src="IMG_20260628_223309_932.jpg" alt="لوگو نوین فناوری" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-white font-bold text-lg">نوین فناوری</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-400">تولیدکننده تخصصی انواع رک‌های شبکه، سرور و پایه‌های صنعتی دوربین مداربسته. همراه شما در واردات و اجرای پروژه‌های نظارت تصویری.</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base border-b border-nf-700 pb-2 inline-block">لینک‌های مرتبط</h4>
+                    <ul class="text-sm space-y-2">
+                        <li><a href="http://www.sorenfelez.com" target="_blank" class="hover:text-nf-400 transition-colors">وب‌سایت سورن فلز (SorenFelez)</a></li>
+                        <li><a href="http://www.nflink.net" target="_blank" class="hover:text-nf-400 transition-colors">وب‌سایت ان‌اف‌لینک (NFLink)</a></li>
+                        <li><a href="https://instagram.com/NFLINK_NET" target="_blank" class="hover:text-nf-400 transition-colors flex items-center gap-2">
+                            <span>اینستاگرام: NFLINK_NET@</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base border-b border-nf-700 pb-2 inline-block">ارتباط با ما</h4>
+                    <div class="text-sm space-y-2">
+                        <p>آدرس: [آدرس شرکت را در اینجا وارد کنید]</p>
+                        <p class="text-nf-400 font-bold">تلفن پشتیبانی: [شماره تماس]</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs mt-10 pt-6 border-t border-nf-900 text-slate-500">
+                طراحی و اجرا شده اختصاصی برای مجموعه نوین فناوری.
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== PRINT TARGET: OFFICIAL INVOICE PAGE ==================== -->
+    <div id="print-invoice-page" class="hidden print:block w-full text-slate-900 p-4 font-sans text-xs leading-normal">
+        <div class="border-2 border-slate-800 p-6 rounded-2xl relative overflow-hidden">
+            
+            <!-- Watermark -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.05] z-0">
+                <img src="IMG_20260628_223309_932.jpg" alt="واترمارک" class="w-[500px] h-[500px] object-contain grayscale mix-blend-multiply">
+            </div>
+            
+            <!-- Invoice Header -->
+            <div class="relative z-10 mb-4">
+                <div class="flex justify-between items-center border-b-2 border-slate-800 pb-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 h-16 border border-slate-300 p-1 rounded-lg bg-white overflow-hidden">
+                            <img src="IMG_20260628_223309_932.jpg" alt="لوگو" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-black text-slate-900">نوین فناوری</h1>
+                            <p class="text-xs text-slate-600 font-bold mt-1">تجهیزات شبکه و نظارت تصویری | www.nflink.net</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h2 class="text-2xl font-black text-slate-800 tracking-widest">پیش‌فاکتور</h2>
+                    </div>
+
+                    <div class="text-left text-xs space-y-1">
+                        <p class="font-bold">شماره: <span id="print-serial-no" class="font-mono text-sm"></span></p>
+                        <p class="font-bold">تاریخ: <span id="print-invoice-date" class="font-mono"></span></p>
+                        <p class="text-slate-500">اعتبار: ۳ روز کاری</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="border border-slate-400 rounded-xl p-3 bg-slate-50/50">
+                        <p class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">مشخصات فروشنده</p>
+                        <p class="font-bold">مجموعه نوین فناوری</p>
+                        <p class="text-slate-600 mt-1">تامین‌کننده انواع رک و پایه‌های دوربین مداربسته</p>
+                        <p class="text-slate-600">وب‌سایت: www.sorenfelez.com</p>
+                    </div>
+                    <div class="border border-slate-400 rounded-xl p-3 bg-slate-50/50">
+                        <p class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">مشخصات خریدار</p>
+                        <p class="font-bold text-sm" id="print-buyer-name">مشتری گرامی</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoice Table -->
+            <div class="relative z-10 mb-4">
+                <table class="w-full text-right text-xs border border-slate-400 rounded-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-slate-200 text-slate-800 font-bold border-b-2 border-slate-400">
+                            <th class="px-3 py-2 text-center w-10 border-l border-slate-300">ردیف</th>
+                            <th class="px-3 py-2 border-l border-slate-300 w-24">کد کالا</th>
+                            <th class="px-3 py-2 border-l border-slate-300">شرح کالا (نام و مشخصات)</th>
+                            <th class="px-3 py-2 text-center border-l border-slate-300 w-20">تعداد</th>
+                            <th class="px-3 py-2 text-left border-l border-slate-300 w-32">قیمت واحد (تومان)</th>
+                            <th class="px-3 py-2 text-left w-32">قیمت کل (تومان)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="print-invoice-table-body">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Invoice Footer & Totals -->
+            <div class="relative z-10 mt-4 border-t-2 border-slate-800 pt-4 flex justify-between items-start page-break-avoid">
+                <div class="w-[50%] space-y-2">
+                    <p class="font-bold text-slate-800">شرایط و توضیحات:</p>
+                    <ul class="text-[10px] text-slate-600 space-y-1 list-disc list-inside pr-3">
+                        <li>قیمت‌های اعلام شده تحویل درب انبار شرکت می‌باشد و هزینه حمل بر عهده خریدار است.</li>
+                        <li>کالاهای تولیدی نوین فناوری دارای گارانتی کیفیت فیزیکی می‌باشند.</li>
+                        <li>تسویه حساب به صورت نقدی پیش از ارسال بار انجام می‌پذیرد.</li>
+                    </ul>
+                </div>
+                
+                <div class="w-[45%] border border-slate-400 rounded-xl overflow-hidden text-sm bg-white">
+                    <div class="flex justify-between px-4 py-2 border-b border-slate-200">
+                        <span class="text-slate-600 font-bold">جمع مبالغ خام:</span>
+                        <span id="print-raw-total" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between px-4 py-2 border-b border-slate-200 text-rose-600 bg-rose-50">
+                        <span class="font-bold">تخفیف کسر شده (<span id="print-discount-rate"></span>٪):</span>
+                        <span id="print-discount-amount" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between px-4 py-3 bg-slate-800 text-white font-black text-base">
+                        <span>مبلغ نهایی فاکتور:</span>
+                        <span id="print-net-total" class="font-mono"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 mt-8 mb-4 grid grid-cols-2 text-center text-sm font-bold text-slate-800 page-break-avoid">
+                <div>مهر و امضای خریدار</div>
+                <div>مهر و امضای شرکت نوین فناوری</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Product Database & Logic (Novin Fanavari) -->
+    <script>
+        // Use the uploaded promotional image for all products
+        function getSvgPlaceholder(text) {
+            return '2f22b145-0067-4413-8ccd-5164e9ddddd6.jpg';
+        }
+        
+        const productsDb = [
+            // --- انواع رک شبکه ---
+            { id: 'rk01', category: 'racks', group: 'رک دیواری نوین', title: 'رک ۴ یونیت عمق ۴۵', brand: 'نوین فناوری', code: 'NF-W0445', price: 950000, img: getSvgPlaceholder('4U RACK') },
+            { id: 'rk02', category: 'racks', group: 'رک دیواری نوین', title: 'رک ۶ یونیت عمق ۴۵', brand: 'نوین فناوری', code: 'NF-W0645', price: 1100000, img: getSvgPlaceholder('6U RACK') },
+            { id: 'rk03', category: 'racks', group: 'رک دیواری نوین', title: 'رک ۹ یونیت عمق ۶۰', brand: 'نوین فناوری', code: 'NF-W0960', price: 1450000, img: getSvgPlaceholder('9U RACK') },
+            { id: 'rk04', category: 'racks', group: 'رک دیواری نوین', title: 'رک ۱۲ یونیت عمق ۶۰', brand: 'نوین فناوری', code: 'NF-W1260', price: 1850000, img: getSvgPlaceholder('12U RACK') },
+            
+            { id: 'rk05', category: 'racks', group: 'رک ایستاده نوین', title: 'رک ۲۲ یونیت عمق ۶۰', brand: 'نوین فناوری', code: 'NF-F2260', price: 4200000, img: getSvgPlaceholder('22U RACK') },
+            { id: 'rk06', category: 'racks', group: 'رک ایستاده نوین', title: 'رک ۳۲ یونیت عمق ۸۰', brand: 'نوین فناوری', code: 'NF-F3280', price: 6800000, img: getSvgPlaceholder('32U RACK') },
+            { id: 'rk07', category: 'racks', group: 'رک ایستاده نوین', title: 'رک ۴۲ یونیت عمق ۸۰', brand: 'نوین فناوری', code: 'NF-F4280', price: 8500000, img: getSvgPlaceholder('42U RACK') },
+            { id: 'rk08', category: 'racks', group: 'رک ایستاده نوین', title: 'رک ۴۲ یونیت عمق ۱۰۰', brand: 'نوین فناوری', code: 'NF-F42100', price: 9800000, img: getSvgPlaceholder('42U RACK') },
+            
+            { id: 'rk09', category: 'racks', group: 'رک اوت‌دور (OutDoor)', title: 'رک ۷ یونیت ضدآب IP65', brand: 'نوین فناوری', code: 'NF-OD07', price: 3500000, img: getSvgPlaceholder('7U OUTDOOR') },
+            { id: 'rk10', category: 'racks', group: 'رک اوت‌دور (OutDoor)', title: 'رک ۹ یونیت ضدآب با فن', brand: 'نوین فناوری', code: 'NF-OD09', price: 4200000, img: getSvgPlaceholder('9U OUTDOOR') },
+
+            // --- پایه دوربین مداربسته ---
+            { id: 'br01', category: 'brackets', group: 'پایه دوربین', title: 'پایه دام دیواری پلاستیکی', brand: 'نوین فناوری', code: 'BR-DP01', price: 45000, img: getSvgPlaceholder('BRACKET') },
+            { id: 'br02', category: 'brackets', group: 'پایه دوربین', title: 'پایه دام سقفی فلزی (۲۰ سانت)', brand: 'نوین فناوری', code: 'BR-DM20', price: 120000, img: getSvgPlaceholder('BRACKET') },
+            { id: 'br03', category: 'brackets', group: 'پایه دوربین', title: 'پایه بولت فلزی مفصل‌دار (۳۰ سانت)', brand: 'نوین فناوری', code: 'BR-BM30', price: 185000, img: getSvgPlaceholder('BRACKET') },
+            { id: 'br04', category: 'brackets', group: 'پایه دوربین', title: 'پایه بولت فلزی تلسکوپی (۵۰ سانت)', brand: 'نوین فناوری', code: 'BR-BT50', price: 280000, img: getSvgPlaceholder('BRACKET') },
+            { id: 'br05', category: 'brackets', group: 'پایه دوربین', title: 'پایه نصب روی لوله (Pole Mount)', brand: 'نوین فناوری', code: 'BR-PM01', price: 210000, img: getSvgPlaceholder('POLE MOUNT') },
+            { id: 'br06', category: 'brackets', group: 'پایه دوربین', title: 'پایه کنج دیوار (Corner Mount)', brand: 'نوین فناوری', code: 'BR-CM01', price: 240000, img: getSvgPlaceholder('CORNER MOUNT') },
+            { id: 'br07', category: 'brackets', group: 'باکس دوربین (کم باکس)', title: 'کم باکس ۱۳ در ۱۳ لولادار', brand: 'نوین فناوری', code: 'CB-1313', price: 38000, img: getSvgPlaceholder('CAM BOX') },
+            { id: 'br08', category: 'brackets', group: 'باکس دوربین (کم باکس)', title: 'کم باکس ۱۵ در ۱۵ ضخیم', brand: 'نوین فناوری', code: 'CB-1515', price: 48000, img: getSvgPlaceholder('CAM BOX') },
+
+            // --- دوربین‌های مداربسته (CCTV) ---
+            { id: 'cc01', category: 'cctv', group: 'دوربین تحت شبکه (IP)', title: 'دوربین دام ۲ مگاپیکسل IP بدنه فلزی', brand: 'وارداتی', code: 'IP-D2M-M', price: 1250000, img: getSvgPlaceholder('IP CAM') },
+            { id: 'cc02', category: 'cctv', group: 'دوربین تحت شبکه (IP)', title: 'دوربین بولت ۵ مگاپیکسل IP استارلایت', brand: 'وارداتی', code: 'IP-B5M-S', price: 1850000, img: getSvgPlaceholder('IP CAM') },
+            { id: 'cc03', category: 'cctv', group: 'دوربین تحت شبکه (IP)', title: 'دوربین اسپیددام چرخشی PTZ 2MP', brand: 'وارداتی', code: 'IP-PTZ-2M', price: 6500000, img: getSvgPlaceholder('PTZ CAM') },
+            
+            { id: 'cc04', category: 'cctv', group: 'دوربین AHD', title: 'دوربین دام AHD 2MP لنز ۳.۶', brand: 'وارداتی', code: 'AH-D2M', price: 580000, img: getSvgPlaceholder('AHD CAM') },
+            { id: 'cc05', category: 'cctv', group: 'دوربین AHD', title: 'دوربین بولت AHD 5MP وارم‌لایت', brand: 'وارداتی', code: 'AH-B5M-W', price: 920000, img: getSvgPlaceholder('AHD CAM') },
+            
+            { id: 'cc06', category: 'cctv', group: 'دستگاه ضبط (DVR/NVR)', title: 'دستگاه XVR ۴ کانال ۵ مگ ساپورت', brand: 'وارداتی', code: 'XV-04CH', price: 1450000, img: getSvgPlaceholder('XVR') },
+            { id: 'cc07', category: 'cctv', group: 'دستگاه ضبط (DVR/NVR)', title: 'دستگاه NVR ۸ کانال 4K', brand: 'وارداتی', code: 'NV-08CH', price: 2600000, img: getSvgPlaceholder('NVR') },
+
+            // --- تجهیزات پسیو شبکه ---
+            { id: 'nw01', category: 'network', group: 'کابل شبکه', title: 'کابل شبکه Cat6 UTP تمام مس (حلقه ۳۰۵متر)', brand: 'تولید/واردات', code: 'CBL-C6U', price: 3800000, img: getSvgPlaceholder('CABLE') },
+            { id: 'nw02', category: 'network', group: 'کابل شبکه', title: 'کابل شبکه Cat6 SFTP روکش LSZH', brand: 'تولید/واردات', code: 'CBL-C6S', price: 5200000, img: getSvgPlaceholder('CABLE') },
+            { id: 'nw03', category: 'network', group: 'کابل شبکه', title: 'کابل کواکسیال ترکیبی RG59 (متر)', brand: 'تولید/واردات', code: 'CBL-RG59', price: 12500, img: getSvgPlaceholder('CABLE') },
+            
+            { id: 'nw04', category: 'network', group: 'پچ کورد و پچ پنل', title: 'پچ کورد Cat6 طول ۱ متری', brand: 'متفرقه', code: 'PC-C6-1M', price: 45000, img: getSvgPlaceholder('PATCH CORD') },
+            { id: 'nw05', category: 'network', group: 'پچ کورد و پچ پنل', title: 'پچ پنل ۲۴ پورت Cat6 لود شده', brand: 'متفرقه', code: 'PP-24P', price: 1350000, img: getSvgPlaceholder('PATCH PANEL') },
+            
+            { id: 'nw06', category: 'network', group: 'سوییچ شبکه', title: 'سوئیچ ۸ پورت PoE شبکه گیگابیت', brand: 'وارداتی', code: 'SW-08P-G', price: 2850000, img: getSvgPlaceholder('SWITCH') },
+            { id: 'nw07', category: 'network', group: 'سوییچ شبکه', title: 'سوئیچ ۱۶ پورت PoE رک‌مونت', brand: 'وارداتی', code: 'SW-16P-RM', price: 5600000, img: getSvgPlaceholder('SWITCH') },
+
+            // --- متعلقات و اتصالات ---
+            { id: 'ac01', category: 'accessories', group: 'اتصالات دوربین', title: 'فیش BNC پیچی درجه یک (بسته ۱۰۰تایی)', brand: 'متفرقه', code: 'CN-BNC-P', price: 450000, img: getSvgPlaceholder('BNC') },
+            { id: 'ac02', category: 'accessories', group: 'اتصالات دوربین', title: 'فیش آداپتور نری سیم‌دار (بسته ۱۰۰تایی)', brand: 'متفرقه', code: 'CN-DC-M', price: 250000, img: getSvgPlaceholder('DC JACK') },
+            { id: 'ac03', category: 'accessories', group: 'منبع تغذیه', title: 'آداپتور ۱۲ ولت ۲ آمپر دیواری', brand: 'متفرقه', code: 'AD-12V2A', price: 85000, img: getSvgPlaceholder('ADAPTER') },
+            { id: 'ac04', category: 'accessories', group: 'منبع تغذیه', title: 'پاور صنعتی ۱۲ ولت ۲۰ آمپر فن‌دار', brand: 'متفرقه', code: 'PW-12V20A', price: 420000, img: getSvgPlaceholder('POWER') },
+            { id: 'ac05', category: 'accessories', group: 'متعلقات رک', title: 'سینی ثابت رک عمق ۴۵', brand: 'نوین فناوری', code: 'AC-TR45', price: 180000, img: getSvgPlaceholder('TRAY') },
+            { id: 'ac06', category: 'accessories', group: 'متعلقات رک', title: 'پاور ماژول ۶ پورت آلومینیومی', brand: 'نوین فناوری', code: 'AC-PM06', price: 320000, img: getSvgPlaceholder('POWER MOD') },
+            { id: 'ac07', category: 'accessories', group: 'متعلقات رک', title: 'بلانک پنل ۱ یونیت', brand: 'نوین فناوری', code: 'AC-BL01', price: 65000, img: getSvgPlaceholder('BLANK') },
+            { id: 'ac08', category: 'accessories', group: 'ابزار شبکه', title: 'آچار سوکت زن شبکه (Crimping Tool)', brand: 'متفرقه', code: 'TL-CR01', price: 350000, img: getSvgPlaceholder('TOOL') }
+        ];
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cart = {};
+
+        function formatPrice(number) {
+            if (number === 0) return 'تماس بگیرید';
+            return new Intl.NumberFormat('fa-IR').format(number); // Tooman logic in HTML text
+        }
+
+        function formatNumberOnly(number) {
+            return new Intl.NumberFormat('fa-IR').format(number);
+        }
+
+        function init() {
+            // Generate Serial
+            const dateObj = new Date();
+            const yearStr = dateObj.getFullYear().toString().substr(-2);
+            const randomSerial = "NFI-" + yearStr + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('print-serial-no').textContent = randomSerial;
+            
+            // Generate Date
+            const options = { year: 'numeric', month: 'long', day: 'numeric', calendar: 'persian' };
+            try {
+                document.getElementById('print-invoice-date').textContent = new Intl.DateTimeFormat('fa-IR', options).format(dateObj);
+            } catch(e) {
+                document.getElementById('print-invoice-date').textContent = "۱۴۰۳/۰۵/۲۰";
+            }
+
+            renderProducts();
+            updatePricing();
+        }
+
+        function updateBuyerName() {
+            const inputVal = document.getElementById('buyer-name-input').value.trim();
+            document.getElementById('print-buyer-name').textContent = inputVal !== "" ? inputVal : "مشتری گرامی";
+        }
+
+        function setCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-tab').forEach(tab => {
+                tab.classList.remove('bg-nf-600', 'text-white', 'shadow-md');
+                tab.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-slate-100', 'text-slate-600');
+                activeTab.classList.add('bg-nf-600', 'text-white', 'shadow-md');
+            }
+            renderProducts();
+        }
+
+        function filterProducts() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            const filtered = productsDb.filter(prod => {
+                const matchesCat = currentCategory === 'all' || prod.category === currentCategory;
+                const matchesSearch = prod.title.toLowerCase().includes(searchQuery) || 
+                                      prod.code.toLowerCase().includes(searchQuery) || 
+                                      prod.brand.toLowerCase().includes(searchQuery) ||
+                                      prod.group.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                <div class="col-span-full bg-white rounded-2xl p-12 text-center text-slate-500 border border-slate-200 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 mx-auto mb-4 text-slate-300">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p class="font-bold text-lg">کالایی با این مشخصات یافت نشد.</p>
+                </div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const qty = cart[item.id] || 0;
+                
+                const card = document.createElement('div');
+                card.className = 'product-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col transition-all hover:shadow-lg';
+                
+                card.innerHTML = `
+                    <!-- Image Section -->
+                    <div class="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center p-4 border-b border-slate-100">
+                        <img src="${item.img}" alt="${item.title}" class="product-img w-full h-full object-contain transition-transform duration-300" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23e2e8f0\\'/><text x=\\'50\\' y=\\'50\\' font-family=\\'Arial\\' font-size=\\'10\\' fill=\\'%2394a3b8\\' text-anchor=\\'middle\\' dy=\\'0.3em\\'>بدون تصویر</text></svg>'">
+                        <span class="absolute top-3 right-3 bg-nf-100 text-nf-800 text-[10px] font-black px-2 py-1 rounded-md shadow-sm opacity-90">${item.brand}</span>
+                    </div>
+                    
+                    <!-- Details Section -->
+                    <div class="p-5 flex flex-col flex-grow">
+                        <p class="text-[10px] font-mono text-slate-400 mb-1 tracking-wider uppercase">${item.code}</p>
+                        <h3 class="font-bold text-slate-800 text-sm leading-tight mb-2 line-clamp-2">${item.title}</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-4">${item.group}</p>
+                        
+                        <div class="mt-auto pt-4 border-t border-slate-100 flex items-end justify-between">
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-semibold mb-0.5">قیمت مصرف‌کننده:</p>
+                                <p class="font-black text-nf-700 text-base">${formatPrice(item.price)} <span class="text-[10px] font-normal text-slate-500">تومان</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="mt-4 bg-slate-50 rounded-xl p-1.5 border border-slate-200">
+                            <div class="flex items-center justify-between h-9">
+                                <button onclick="changeQty('${item.id}', -1)" class="w-10 h-full rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-rose-500 font-bold transition-colors flex items-center justify-center text-lg">-</button>
+                                <div class="flex-grow flex items-center justify-center px-2">
+                                    <input type="number" value="${qty}" min="0" onchange="updateQty('${item.id}', this.value)" class="w-full text-center bg-transparent border-none text-sm font-black text-slate-900 focus:ring-0 p-0" placeholder="0">
+                                </div>
+                                <button onclick="changeQty('${item.id}', 1)" class="w-10 h-full rounded-lg bg-nf-600 text-white hover:bg-nf-700 font-bold transition-colors flex items-center justify-center text-lg shadow-sm shadow-nf-600/20">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function changeQty(id, change) {
+            const current = cart[id] || 0;
+            const next = Math.max(0, current + change);
+            if (next === 0) delete cart[id]; else cart[id] = next;
+            updatePricing();
+            renderProducts();
+        }
+
+        function updateQty(id, value) {
+            const next = Math.max(0, parseInt(value) || 0);
+            if (next === 0) delete cart[id]; else cart[id] = next;
+            updatePricing();
+            renderProducts();
+        }
+
+        function clearCart() {
+            if(Object.keys(cart).length === 0) return;
+            if(confirm('آیا از حذف تمام اقلام سبد مطمئن هستید؟')) {
+                cart = {};
+                document.getElementById('discount-input').value = 0;
+                updatePricing();
+                renderProducts();
+            }
+        }
+
+        function updatePricing() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const printTableBody = document.getElementById('print-invoice-table-body');
+            
+            cartItemsContainer.innerHTML = '';
+            printTableBody.innerHTML = '';
+
+            let rawTotal = 0;
+            let totalItemsCount = 0;
+            let cartHtml = '';
+            let printTableHtml = '';
+            let itemIndex = 1;
+
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = productsDb.find(p => p.id === id);
+                if (!item) continue;
+
+                const subTotal = item.price * qty;
+                rawTotal += subTotal;
+                totalItemsCount += qty;
+
+                // Sidebar Cart HTML
+                cartHtml += `
+                    <div class="bg-white p-3 rounded-xl flex justify-between items-center border border-slate-100 shadow-sm relative group overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-nf-500"></div>
+                        <div class="pl-2 w-full">
+                            <p class="font-bold text-slate-800 text-xs truncate pr-1" title="${item.title}">${item.title}</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <div class="text-[10px] text-slate-500 font-mono bg-slate-100 px-1.5 py-0.5 rounded">${item.code}</div>
+                                <div class="text-xs">
+                                    <span class="font-black text-slate-700">${formatNumberOnly(qty)}</span>
+                                    <span class="text-slate-400 mx-1">×</span>
+                                    <span class="font-bold text-nf-700">${formatPrice(item.price)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Print Table HTML
+                printTableHtml += `
+                    <tr class="border-b border-slate-300">
+                        <td class="px-3 py-2 text-center border-l border-slate-300 font-bold">${itemIndex++}</td>
+                        <td class="px-3 py-2 border-l border-slate-300 font-mono text-[10px] text-slate-600">${item.code}</td>
+                        <td class="px-3 py-2 border-l border-slate-300 font-bold text-slate-900">${item.title}</td>
+                        <td class="px-3 py-2 text-center border-l border-slate-300 font-black">${formatNumberOnly(qty)}</td>
+                        <td class="px-3 py-2 text-left border-l border-slate-300 font-semibold">${formatPrice(item.price)}</td>
+                        <td class="px-3 py-2 text-left font-black text-slate-900">${formatPrice(subTotal)}</td>
+                    </tr>
+                `;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-10 flex flex-col items-center justify-center">
+                        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-slate-300">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-slate-400 font-bold">سبد کالا خالی است</p>
+                    </div>`;
+                printTableBody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400 font-bold">هیچ کالایی برای چاپ انتخاب نشده است.</td></tr>`;
+            } else {
+                cartItemsContainer.innerHTML = cartHtml;
+                printTableBody.innerHTML = printTableHtml;
+            }
+
+            const discountPercent = parseInt(document.getElementById('discount-input').value) || 0;
+            const discountAmount = rawTotal * (discountPercent / 100);
+            const netTotal = rawTotal - discountAmount;
+
+            document.getElementById('cart-count').textContent = `${formatNumberOnly(totalItemsCount)} قلم`;
+            document.getElementById('discount-display').textContent = `${formatNumberOnly(discountPercent)}٪`;
+            
+            document.getElementById('raw-total').textContent = formatPrice(rawTotal) + ' تومان';
+            document.getElementById('discount-amount').textContent = formatPrice(discountAmount) + ' تومان';
+            document.getElementById('net-total').textContent = formatPrice(netTotal) + ' تومان';
+
+            // Print Totals update
+            document.getElementById('print-raw-total').textContent = formatPrice(rawTotal);
+            document.getElementById('print-discount-rate').textContent = formatNumberOnly(discountPercent);
+            document.getElementById('print-discount-amount').textContent = formatPrice(discountAmount);
+            document.getElementById('print-net-total').textContent = formatPrice(netTotal) + ' تومان';
+        }
+
+        function triggerPrintInvoice() {
+            if (Object.keys(cart).length === 0) {
+                alert("پیش از چاپ، لطفاً کالاهای مورد نیاز را به پیش‌فاکتور اضافه نمایید.");
+                return;
+            }
+            window.print();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
